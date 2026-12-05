@@ -10,10 +10,14 @@ description: >-
   and logs each trade's max loss so trader-risk can hold the daily limit.
   Covers setting up Alpaca's official MCP server in Claude Desktop (paper by
   default, keys in env vars, never in chat), the Interactive Brokers
-  connector, and setting order tools to "Needs approval". Use when the user
+  connector, and setting order tools to "Needs approval". Also writes a
+  manual order ticket (manual.py) for eToro or Trading 212 that the user
+  types in by hand: shares, entry, stop, target, risk in $ and EUR, R:R and
+  the fields for each broker; nothing is sent. Use when the user
   says "place the order", "buy it", "execute", "send it to my broker",
   "close my position", "flatten", "get me out", "connect Alpaca", "set up
-  paper trading", or after /trader-risk passes.
+  paper trading", "dame la orden", "ticket para eToro", "ticket para
+  Trading 212", "la coloco yo", or after /trader-risk passes.
 argument-hint: "[order number]"
 ---
 
@@ -134,6 +138,46 @@ user's IBKR account for their review and approval, and that Claude never
 submits orders directly to the market. So with IBKR the final yes happens in
 IBKR as well. Set `"broker": "ibkr"` in `trader/config.json`. Set its tools
 that draft orders to Needs approval too.
+
+## Manual: eToro / Trading 212 (la orden la colocas tú)
+
+Para brókers sin conector (eToro, Trading 212) la skill no envía nada: genera
+un ticket y el usuario lo teclea a mano. `manual.py` lee `trader/orders.json`,
+`trader/config.json` y `trader/state/risk.json`; nunca habla con un bróker.
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/manual.py"                               # eToro y Trading 212, todas las órdenes
+python3 "${CLAUDE_SKILL_DIR}/manual.py" --broker etoro --index 1      # una orden, campos de eToro
+python3 "${CLAUDE_SKILL_DIR}/manual.py" --broker t212 --eurusd 1.08   # riesgo también en EUR
+python3 "${CLAUDE_SKILL_DIR}/manual.py" --write                       # -> trader/manual_ticket.md y .json
+```
+
+El ticket lleva: ticker, compra/venta, nº de acciones, tipo de orden, precio
+de entrada, stop, objetivo, riesgo al stop en $ (y en EUR con `--eurusd` o
+`"eurusd"` en la config), R:R, la entrada máxima que aún respeta
+`max_loss_per_trade_usd`, el cierre "flat by" en hora de Nueva York y de
+Madrid, y los campos de cada bróker:
+
+- **eToro**: unidades (no importe en $), apalancamiento X1 (acción real, no
+  CFD), stop loss y take profit por tasa en la misma orden.
+- **Trading 212 Invest**: el stop va APARTE. Paso 1 la compra; paso 2, en
+  cuanto se ejecute, una orden Stop de venta; paso 3 una alerta en el
+  objetivo, porque Invest bloquea las acciones con el stop pendiente y no
+  admite a la vez la venta límite.
+
+Reglas:
+
+1. Solo se coloca un ticket con "OK: trader-risk PASS hoy". "NO COLOCAR"
+   vuelve a `/trader-risk`. El código de salida es 0 solo si todos pasan.
+2. Muestra el ticket y recuerda el aviso: verificar el precio actual en el
+   bróker antes de colocar; si está por encima de la entrada máxima, no
+   entrar y recalcular.
+3. Paper por defecto: con `"paper": true` el ticket dice cuenta demo
+   (eToro Virtual Portfolio, Trading 212 Practice). Pasar a real lo decide
+   el usuario en su config.
+4. Cuando el usuario diga que la ha colocado y a qué precio, regístralo:
+   `ticket.py fill --symbol TSLA --side buy --qty 8 --price 364.20`, y lo
+   mismo con la venta, para que trader-risk cuente el límite diario.
 
 ## Steps: the entry
 
