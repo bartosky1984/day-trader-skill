@@ -141,6 +141,8 @@ that draft orders to Needs approval too.
 
 ## Manual: eToro / Trading 212 (la orden la colocas tú)
 
+Guía paso a paso con un ejemplo real: `GUIA.md` en esta carpeta.
+
 Para brókers sin conector (eToro, Trading 212) la skill no envía nada: genera
 un ticket y el usuario lo teclea a mano. `manual.py` lee `trader/orders.json`,
 `trader/config.json` y `trader/state/risk.json`; nunca habla con un bróker.
