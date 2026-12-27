@@ -68,6 +68,10 @@ def _usd(v):
     return "$%s" % "{:,.2f}".format(v)
 
 
+def _cash(v, currency):
+    return _usd(v) if currency == "USD" else "%s %s" % ("{:,.2f}".format(v), currency)
+
+
 def _eur(v):
     return "%s EUR" % "{:,.2f}".format(v)
 
@@ -129,6 +133,8 @@ def build(order, idx, cfg, risk, today, brokers, eurusd=None):
     typ = str(order.get("type", "market"))
     entry, stop, target = levels(order)
     plan = order.get("plan") or {}
+    monthly = plan.get("horizon") == "monthly"         # trader-portfolio: a long-term holding, not a day trade
+    currency = str(plan.get("currency") or "USD").upper()
     closing = side == "sell" and stop is None          # flatten: sells what you hold
     short = side == "sell" and stop is not None        # a sell with a stop above is a short entry
 
@@ -136,18 +142,21 @@ def build(order, idx, cfg, risk, today, brokers, eurusd=None):
     risk_usd = round(qty * int(round(rps * 100)) / 100.0, 2) if rps is not None else None
     reward = round(abs(target - entry), 2) if entry and target else None
     rr = round(reward / rps, 2) if reward is not None and rps else None
-    risk_eur = round(risk_usd / eurusd, 2) if risk_usd is not None and eurusd else None
+    risk_eur = round(risk_usd / eurusd, 2) if risk_usd is not None and eurusd and currency == "USD" else None
     cap = _f(cfg.get("max_loss_per_trade_usd"))
     worst = None if closing else max_entry(side, stop, qty, cap)
 
     fp = T.fingerprint(order)
     rv, why = T.risk_verdict(risk, fp, today)
+    checker = "trader-portfolio" if monthly else "trader-risk"
     if rv is None:
+        if monthly:
+            why = "las comprobaciones no son de hoy o la orden ha cambiado; repite portfolio.py plan --write"
         ok, status = False, "NO COLOCAR: " + why
     elif rv.get("verdict") != "PASS":
-        ok, status = False, "NO COLOCAR: trader-risk la bloquea: " + "; ".join(rv.get("reasons", []))
+        ok, status = False, "NO COLOCAR: %s la bloquea: %s" % (checker, "; ".join(rv.get("reasons", [])))
     else:
-        ok, status = True, "OK: trader-risk PASS hoy"
+        ok, status = True, "OK: %s PASS hoy" % checker
 
     flat_by = plan.get("flat_by") or cfg.get("flat_by") or "15:55"
     flat_madrid = ny_to_madrid(today, flat_by)
@@ -161,11 +170,15 @@ def build(order, idx, cfg, risk, today, brokers, eurusd=None):
                       % (word, _p(worst), _usd(cap)))
     if typ == "market" and entry is not None:
         avisos.append("Orden a mercado: se ejecuta al precio que haya, no a %s exacto." % _p(entry))
-    avisos.append("Un stop no es una garantía: con un hueco o un mercado rápido puede ejecutarse peor.")
+    if stop is not None or not monthly:
+        avisos.append("Un stop no es una garantía: con un hueco o un mercado rápido puede ejecutarse peor.")
     if short:
         avisos.append("Es una venta en corto: Trading 212 Invest no la permite y en eToro sería un CFD. "
                       "La config la prohíbe salvo allow_short.")
-    if not closing:
+    if monthly:
+        avisos.append("Inversión a largo plazo: no se cierra en el día. Comprueba el ISIN o la bolsa, porque el "
+                      "mismo ticker puede ser otro valor en tu bróker.")
+    elif not closing:
         avisos.append("Day trade: cierra lo que siga abierto antes de las %s Nueva York%s."
                       % (flat_by, (" (%s hora de Madrid)" % flat_madrid) if flat_madrid else ""))
     if paper:
@@ -174,7 +187,8 @@ def build(order, idx, cfg, risk, today, brokers, eurusd=None):
 
     t = {"index": idx, "symbol": sym, "side": side, "accion": "VENTA" if side == "sell" else "COMPRA",
          "closing": closing, "qty": qty, "order_type": typ, "time_in_force": order.get("time_in_force", "day"),
-         "entry": entry, "stop": stop, "target": target, "risk_per_share": rps, "risk_usd": risk_usd,
+         "entry": entry, "stop": stop, "target": target, "currency": currency, "horizon": plan.get("horizon"),
+         "isin": plan.get("isin"), "risk_per_share": rps, "risk_usd": risk_usd,
          "eurusd": eurusd, "risk_eur": risk_eur, "reward_risk": rr, "max_entry": worst,
          "max_loss_per_trade_usd": cap, "flat_by": flat_by, "flat_by_madrid": flat_madrid,
          "paper": paper, "risk_ok": ok, "status": status, "fingerprint": fp, "why": order.get("why", ""),
@@ -189,6 +203,16 @@ def _order_words(t):
     if t["order_type"] == "limit":
         return "límite a %s" % _p(t["entry"])
     return "a mercado"
+
+
+def _etoro_legs(t):
+    stop, target = t["stop"], t["target"]
+    if t["horizon"] == "monthly" and stop is None:
+        return "Deja sin poner el Stop Loss y el Take Profit: esta posición solo se vende al reequilibrar."
+    if t["horizon"] == "monthly" and target is None:
+        return "Stop Loss: elige 'tasa' (no importe) y pon %s. Take Profit: déjalo sin poner." % _p(stop)
+    return ("Stop Loss y Take Profit: elige 'tasa' (no importe) y pon %s y %s."
+            % (_p(stop) if stop is not None else "-", _p(target) if target is not None else "-"))
 
 
 def etoro_fields(t):
@@ -212,12 +236,13 @@ def etoro_fields(t):
     pasos = ["Busca %s y pulsa Comerciar/Trade." % t["symbol"],
              "Cambia el importe de $ a Unidades y escribe %s." % q,
              "Comprueba que el apalancamiento es X1.",
-             "Stop Loss y Take Profit: elige 'tasa' (no importe) y pon %s y %s."
-             % (_p(t["stop"]) if t["stop"] is not None else "-", _p(t["target"]) if t["target"] is not None else "-"),
+             _etoro_legs(t),
              "Revisa el precio actual (aviso de abajo) y abre la operación %s." % _order_words(t)]
     return {"campos": campos, "pasos": pasos,
-            "nota": "eToro pone el stop y el objetivo en la misma orden; si el mercado está cerrado la "
-                    "convierte en orden para la apertura."}
+            "nota": ("Si el mercado está cerrado, eToro la convierte en orden para la apertura."
+                     if t["horizon"] == "monthly" else
+                     "eToro pone el stop y el objetivo en la misma orden; si el mercado está cerrado la "
+                     "convierte en orden para la apertura.")}
 
 
 def t212_fields(t):
@@ -249,6 +274,8 @@ def t212_fields(t):
                      "stop pendiente, así que no admite a la vez una venta límite al objetivo. Cuando suene: "
                      "cancela el stop y %s %s a mercado (o límite a %s)."
                      % (_p(t["target"]), "vende" if t["side"] == "buy" else "compra", q, _p(t["target"])))
+    if t["horizon"] == "monthly":
+        return {"campos": campos, "pasos": pasos}
     return {"campos": campos, "pasos": pasos,
             "nota": "Si tu app ya deja poner el stop y la venta límite a la vez, pon ambas y sáltate la alerta."}
 
@@ -263,7 +290,7 @@ def summary(t):
     if t["target"] is not None:
         parts.append("objetivo %s" % _p(t["target"]))
     if t["risk_usd"] is not None:
-        parts.append("riesgo %s" % _usd(t["risk_usd"]))
+        parts.append("riesgo %s" % _cash(t["risk_usd"], t["currency"]))
     if t["reward_risk"] is not None:
         parts.append("R:R 1:%s" % ("%.2f" % t["reward_risk"]).rstrip("0").rstrip("."))
     return " | ".join(parts)
@@ -277,7 +304,7 @@ def render(t, total):
     lines.append("")
     lines.append("> " + AVISO)
     lines.append("")
-    rows = [("Ticker", t["symbol"]), ("Operación", t["accion"] + (" (cerrar posición)" if t["closing"] else "")),
+    rows = [("Ticker", t["symbol"] + (" (ISIN %s)" % t["isin"] if t["isin"] else "")), ("Operación", t["accion"] + (" (cerrar posición)" if t["closing"] else "")),
             ("Acciones", _qty(t["qty"])), ("Tipo de orden", _order_words(t))]
     if t["entry"] is not None:
         rows.append(("Precio de entrada", _p(t["entry"]) + (" (referencia)" if t["order_type"] != "limit" else "")))
@@ -286,10 +313,10 @@ def render(t, total):
     if t["target"] is not None:
         rows.append(("Objetivo", _p(t["target"])))
     if t["risk_usd"] is not None:
-        risk = "%s (%s x %s)" % (_usd(t["risk_usd"]), _qty(t["qty"]), _p(t["risk_per_share"]))
+        risk = "%s (%s x %s)" % (_cash(t["risk_usd"], t["currency"]), _qty(t["qty"]), _p(t["risk_per_share"]))
         if t["risk_eur"] is not None:
             risk += ", unos %s a %s USD/EUR" % (_eur(t["risk_eur"]), t["eurusd"])
-        else:
+        elif t["currency"] == "USD":
             risk += ", pasa --eurusd para verlo en EUR"
         rows.append(("Riesgo al stop", risk))
     if t["reward_risk"] is not None:
