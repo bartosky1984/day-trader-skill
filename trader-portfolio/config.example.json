@@ -1,0 +1,24 @@
+{
+  "currency": "EUR",
+  "monthly_contribution": 500,
+  "paper": true,
+  "manual_broker": "both",
+  "fractional": true,
+  "min_order": 25,
+  "blocked": [],
+  "buckets": {
+    "core": {"target_pct": 60, "kind": "etf"},
+    "bonds": {"target_pct": 20, "kind": "etf"},
+    "stocks": {"target_pct": 15, "kind": "stock", "max_position_pct": 5, "max_positions": 6,
+               "max_per_sector": 2, "max_stop_pct": 20},
+    "small": {"target_pct": 5, "kind": "stock", "max_position_pct": 2.5, "max_positions": 2,
+              "max_per_sector": 2, "max_stop_pct": 35, "min_avg_volume": 1000000,
+              "min_revenue_growth_pct": 25, "min_runway_months": 12}
+  },
+  "signal": {"oversold": 20, "overbought": 80, "lookback_weeks": 4, "max_above_sma200w_pct": 100},
+  "stop_atr": 2,
+  "hold_months": 2,
+  "rebalance_band_pts": 5,
+  "rebalance_month": 1,
+  "max_signal_age_days": 5
+}

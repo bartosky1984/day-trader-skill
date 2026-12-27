@@ -1,0 +1,343 @@
+{
+ "note": "TradingView, last closed week 21-24 Dec 2026. Averages rebuilt from the rounded distances. No ATR, volume or EURUSD: the daily quota ran out.",
+ "week_end": "2026-12-25",
+ "date": "2026-12-24",
+ "rows": {
+  "XETR:VWCE": {
+   "close": 170.36,
+   "Stoch.RSI.K|1W": 40.2,
+   "Stoch.RSI.D|1W": 38.0,
+   "Stoch.RSI.K[1]|1W": 39.2,
+   "SMA200": 163.1801,
+   "SMA200|1W": 129.9466
+  },
+  "XETR:EUNA": {
+   "close": 4.8929,
+   "Stoch.RSI.K|1W": 89.7,
+   "Stoch.RSI.D|1W": 91.1,
+   "Stoch.RSI.K[1]|1W": 91.1,
+   "SMA200": 4.8929,
+   "SMA200|1W": 4.7876
+  },
+  "NASDAQ:MSFT": {
+   "close": 466.63,
+   "Stoch.RSI.K|1W": 13.0,
+   "Stoch.RSI.D|1W": 7.1,
+   "Stoch.RSI.K[1]|1W": 4.2,
+   "SMA200": 450.4151,
+   "SMA200|1W": 417.7529
+  },
+  "NASDAQ:AAPL": {
+   "close": 345.67,
+   "Stoch.RSI.K|1W": 7.7,
+   "Stoch.RSI.D|1W": 9.6,
+   "Stoch.RSI.K[1]|1W": 0.0,
+   "SMA200": 312.2584,
+   "SMA200|1W": 232.1491
+  },
+  "NASDAQ:GOOGL": {
+   "close": 292.91,
+   "Stoch.RSI.K|1W": 37.6,
+   "Stoch.RSI.D|1W": 30.3,
+   "Stoch.RSI.K[1]|1W": 30.4,
+   "SMA200": 333.9909,
+   "SMA200|1W": 210.122
+  },
+  "NASDAQ:AMZN": {
+   "close": 274.21,
+   "Stoch.RSI.K|1W": 76.9,
+   "Stoch.RSI.D|1W": 61.7,
+   "Stoch.RSI.K[1]|1W": 60.8,
+   "SMA200": 250.8783,
+   "SMA200|1W": 196.1445
+  },
+  "NASDAQ:META": {
+   "close": 736.89,
+   "Stoch.RSI.K|1W": 70.5,
+   "Stoch.RSI.D|1W": 56.0,
+   "Stoch.RSI.K[1]|1W": 54.7,
+   "SMA200": 629.8205,
+   "SMA200|1W": 532.435
+  },
+  "NASDAQ:NVDA": {
+   "close": 141.83,
+   "Stoch.RSI.K|1W": 26.9,
+   "Stoch.RSI.D|1W": 24.5,
+   "Stoch.RSI.K[1]|1W": 23.7,
+   "SMA200": 198.0866,
+   "SMA200|1W": 127.0878
+  },
+  "NASDAQ:AVGO": {
+   "close": 398.38,
+   "Stoch.RSI.K|1W": 100.0,
+   "Stoch.RSI.D|1W": 88.0,
+   "Stoch.RSI.K[1]|1W": 88.9,
+   "SMA200": 369.2122,
+   "SMA200|1W": 222.8076
+  },
+  "NASDAQ:AMD": {
+   "close": 481.1,
+   "Stoch.RSI.K|1W": 18.6,
+   "Stoch.RSI.D|1W": 12.3,
+   "Stoch.RSI.K[1]|1W": 14.7,
+   "SMA200": 458.1905,
+   "SMA200|1W": 210.547
+  },
+  "NASDAQ:TXN": {
+   "close": 293.69,
+   "Stoch.RSI.K|1W": 49.0,
+   "Stoch.RSI.D|1W": 41.0,
+   "Stoch.RSI.K[1]|1W": 42.7,
+   "SMA200": 274.2204,
+   "SMA200|1W": 200.8824
+  },
+  "NYSE:V": {
+   "close": 447.41,
+   "Stoch.RSI.K|1W": 69.1,
+   "Stoch.RSI.D|1W": 66.3,
+   "Stoch.RSI.K[1]|1W": 63.9,
+   "SMA200": 361.9822,
+   "SMA200|1W": 306.6552
+  },
+  "NYSE:MA": {
+   "close": 685.49,
+   "Stoch.RSI.K|1W": 65.3,
+   "Stoch.RSI.D|1W": 66.7,
+   "Stoch.RSI.K[1]|1W": 64.3,
+   "SMA200": 560.4988,
+   "SMA200|1W": 498.5382
+  },
+  "NYSE:JPM": {
+   "close": 311.5,
+   "Stoch.RSI.K|1W": 9.4,
+   "Stoch.RSI.D|1W": 9.4,
+   "Stoch.RSI.K[1]|1W": 6.1,
+   "SMA200": 326.178,
+   "SMA200|1W": 241.8478
+  },
+  "NYSE:BAC": {
+   "close": 47.45,
+   "Stoch.RSI.K|1W": 21.3,
+   "Stoch.RSI.D|1W": 13.1,
+   "Stoch.RSI.K[1]|1W": 9.6,
+   "SMA200": 54.1667,
+   "SMA200|1W": 42.8636
+  },
+  "NYSE:BRK.B": {
+   "close": 587.84,
+   "Stoch.RSI.K|1W": 41.8,
+   "Stoch.RSI.D|1W": 46.7,
+   "Stoch.RSI.K[1]|1W": 45.7,
+   "SMA200": 511.6101,
+   "SMA200|1W": 446.6869
+  },
+  "NYSE:SPGI": {
+   "close": 470.15,
+   "Stoch.RSI.K|1W": 74.6,
+   "Stoch.RSI.D|1W": 75.2,
+   "Stoch.RSI.K[1]|1W": 75.0,
+   "SMA200": 421.6592,
+   "SMA200|1W": 430.5403
+  },
+  "NYSE:LLY": {
+   "close": 1349.81,
+   "Stoch.RSI.K|1W": 26.5,
+   "Stoch.RSI.D|1W": 40.7,
+   "Stoch.RSI.K[1]|1W": 40.2,
+   "SMA200": 1157.6415,
+   "SMA200|1W": 828.6126
+  },
+  "NYSE:JNJ": {
+   "close": 257.76,
+   "Stoch.RSI.K|1W": 3.6,
+   "Stoch.RSI.D|1W": 8.7,
+   "Stoch.RSI.K[1]|1W": 4.5,
+   "SMA200": 252.9539,
+   "SMA200|1W": 184.3777
+  },
+  "NYSE:ABBV": {
+   "close": 292.62,
+   "Stoch.RSI.K|1W": 23.8,
+   "Stoch.RSI.D|1W": 32.2,
+   "Stoch.RSI.K[1]|1W": 27.4,
+   "SMA200": 249.4629,
+   "SMA200|1W": 194.95
+  },
+  "NYSE:MRK": {
+   "close": 138.86,
+   "Stoch.RSI.K|1W": 16.1,
+   "Stoch.RSI.D|1W": 22.5,
+   "Stoch.RSI.K[1]|1W": 22.2,
+   "SMA200": 131.4962,
+   "SMA200|1W": 110.822
+  },
+  "NYSE:TMO": {
+   "close": 728.27,
+   "Stoch.RSI.K|1W": 30.8,
+   "Stoch.RSI.D|1W": 27.0,
+   "Stoch.RSI.K[1]|1W": 28.7,
+   "SMA200": 579.3715,
+   "SMA200|1W": 541.8676
+  },
+  "NASDAQ:COST": {
+   "close": 1051.81,
+   "Stoch.RSI.K|1W": 53.9,
+   "Stoch.RSI.D|1W": 68.7,
+   "Stoch.RSI.K[1]|1W": 69.5,
+   "SMA200": 986.6886,
+   "SMA200|1W": 838.764
+  },
+  "NASDAQ:WMT": {
+   "close": 124.71,
+   "Stoch.RSI.K|1W": 54.3,
+   "Stoch.RSI.D|1W": 62.5,
+   "Stoch.RSI.K[1]|1W": 57.9,
+   "SMA200": 118.8847,
+   "SMA200|1W": 86.4241
+  },
+  "NYSE:PG": {
+   "close": 176.49,
+   "Stoch.RSI.K|1W": 85.2,
+   "Stoch.RSI.D|1W": 89.2,
+   "Stoch.RSI.K[1]|1W": 88.7,
+   "SMA200": 151.8847,
+   "SMA200|1W": 156.88
+  },
+  "NYSE:KO": {
+   "close": 94.07,
+   "Stoch.RSI.K|1W": 19.5,
+   "Stoch.RSI.D|1W": 31.2,
+   "Stoch.RSI.K[1]|1W": 27.8,
+   "SMA200": 85.674,
+   "SMA200|1W": 69.527
+  },
+  "NASDAQ:PEP": {
+   "close": 141.93,
+   "Stoch.RSI.K|1W": 68.6,
+   "Stoch.RSI.D|1W": 67.3,
+   "Stoch.RSI.K[1]|1W": 63.3,
+   "SMA200": 142.2144,
+   "SMA200|1W": 158.0512
+  },
+  "NYSE:MCD": {
+   "close": 287.03,
+   "Stoch.RSI.K|1W": 98.0,
+   "Stoch.RSI.D|1W": 98.5,
+   "Stoch.RSI.K[1]|1W": 98.0,
+   "SMA200": 274.6699,
+   "SMA200|1W": 288.4724
+  },
+  "NYSE:HD": {
+   "close": 332.4,
+   "Stoch.RSI.K|1W": 66.0,
+   "Stoch.RSI.D|1W": 77.5,
+   "Stoch.RSI.K[1]|1W": 76.6,
+   "SMA200": 328.1343,
+   "SMA200|1W": 350.2634
+  },
+  "NYSE:XOM": {
+   "close": 160.16,
+   "Stoch.RSI.K|1W": 8.2,
+   "Stoch.RSI.D|1W": 4.8,
+   "Stoch.RSI.K[1]|1W": 3.8,
+   "SMA200": 157.6378,
+   "SMA200|1W": 122.1663
+  },
+  "NYSE:CVX": {
+   "close": 209.73,
+   "Stoch.RSI.K|1W": 9.6,
+   "Stoch.RSI.D|1W": 6.9,
+   "Stoch.RSI.K[1]|1W": 4.7,
+   "SMA200": 198.9848,
+   "SMA200|1W": 164.4941
+  },
+  "NYSE:COP": {
+   "close": 136.24,
+   "Stoch.RSI.K|1W": 9.7,
+   "Stoch.RSI.D|1W": 5.0,
+   "Stoch.RSI.K[1]|1W": 3.0,
+   "SMA200": 126.6171,
+   "SMA200|1W": 109.9596
+  },
+  "NASDAQ:LIN": {
+   "close": 508.25,
+   "Stoch.RSI.K|1W": 44.7,
+   "Stoch.RSI.D|1W": 60.3,
+   "Stoch.RSI.K[1]|1W": 58.5,
+   "SMA200": 500.7389,
+   "SMA200|1W": 445.0525
+  },
+  "NYSE:CAT": {
+   "close": 588.78,
+   "Stoch.RSI.K|1W": 39.9,
+   "Stoch.RSI.D|1W": 35.5,
+   "Stoch.RSI.K[1]|1W": 35.9,
+   "SMA200": 783.9947,
+   "SMA200|1W": 452.212
+  },
+  "EURONEXT:ASML": {
+   "close": 1271.8,
+   "Stoch.RSI.K|1W": 26.3,
+   "Stoch.RSI.D|1W": 20.2,
+   "Stoch.RSI.K[1]|1W": 22.3,
+   "SMA200": 1403.7528,
+   "SMA200|1W": 881.9695
+  },
+  "XETR:SAP": {
+   "close": 189.72,
+   "Stoch.RSI.K|1W": 8.0,
+   "Stoch.RSI.D|1W": 9.7,
+   "Stoch.RSI.K[1]|1W": 7.9,
+   "SMA200": 169.3929,
+   "SMA200|1W": 184.5525
+  },
+  "XETR:SIE": {
+   "close": 263.55,
+   "Stoch.RSI.K|1W": 30.5,
+   "Stoch.RSI.D|1W": 31.3,
+   "Stoch.RSI.K[1]|1W": 34.4,
+   "SMA200": 263.024,
+   "SMA200|1W": 202.5749
+  },
+  "XETR:ALV": {
+   "close": 482.6,
+   "Stoch.RSI.K|1W": 47.2,
+   "Stoch.RSI.D|1W": 45.3,
+   "Stoch.RSI.K[1]|1W": 43.5,
+   "SMA200": 418.5603,
+   "SMA200|1W": 315.8377
+  },
+  "EURONEXT:SU": {
+   "close": 235.85,
+   "Stoch.RSI.K|1W": 22.2,
+   "Stoch.RSI.D|1W": 17.5,
+   "Stoch.RSI.K[1]|1W": 18.6,
+   "SMA200": 264.7026,
+   "SMA200|1W": 220.2148
+  },
+  "EURONEXT:AI": {
+   "close": 186.0,
+   "Stoch.RSI.K|1W": 37.2,
+   "Stoch.RSI.D|1W": 54.4,
+   "Stoch.RSI.K[1]|1W": 55.1,
+   "SMA200": 172.2222,
+   "SMA200|1W": 153.0864
+  },
+  "BME:IBE": {
+   "close": 23.9,
+   "Stoch.RSI.K|1W": 49.4,
+   "Stoch.RSI.D|1W": 55.5,
+   "Stoch.RSI.K[1]|1W": 55.8,
+   "SMA200": 20.9465,
+   "SMA200|1W": 15.1075
+  },
+  "BME:ITX": {
+   "close": 59.7,
+   "Stoch.RSI.K|1W": 80.0,
+   "Stoch.RSI.D|1W": 81.5,
+   "Stoch.RSI.K[1]|1W": 82.4,
+   "SMA200": 55.1756,
+   "SMA200|1W": 46.2432
+  }
+ }
+}

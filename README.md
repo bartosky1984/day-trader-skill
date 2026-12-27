@@ -73,6 +73,14 @@ or in the `SEC_USER_AGENT` environment variable.
 | `/trader-analyst` | Earnings Analyst | Reads earnings reports and sums up what changed. |
 | `/trader-pelosi` | Pelosi Tracker | Reads Congress's stock-trade disclosures the minute they are filed. |
 
+## And one that is not day trading
+
+| command | job | what it does |
+| --- | --- | --- |
+| `/trader-portfolio` | Monthly Portfolio | Invests a fixed amount every month in ETFs, bonds, stocks and a few small caps: picks what is most underweight, times it with the weekly Stochastic RSI, sets stops, rebalances and writes a ticket for eToro or Trading 212. |
+
+It keeps its files in `trader/monthly/`, apart from the day trades.
+
 ## How to use it
 
 Everything lands in a `trader/` folder in your project, and each skill reads
@@ -142,6 +150,8 @@ python3 trader-alerts/alerts.py add --from-plan                        # stop, t
 python3 trader-alerts/alerts.py check                                  # rings what hit, once
 python3 trader-analyst/facts.py TSLA                                   # quarters, growth, EPS
 python3 trader-pelosi/ptr.py index --member pelosi                     # her PTRs this year
+python3 trader-portfolio/portfolio.py signals                          # weekly Stoch RSI, averages, ATR
+python3 trader-portfolio/portfolio.py plan                             # what to buy this month
 ```
 
 ```bash
@@ -211,6 +221,7 @@ trader-broker/      SKILL.md, ticket.py, manual.py, GUIA.md, claude_desktop_conf
 trader-alerts/      SKILL.md, alerts.py, alerts.example.json
 trader-analyst/     SKILL.md, facts.py, metrics.example.json
 trader-pelosi/      SKILL.md, ptr.py
+trader-portfolio/   SKILL.md, portfolio.py, config.example.json, universe.example.json
 tests/              unittest suite + offline fixtures
 ```
 
