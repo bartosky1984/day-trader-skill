@@ -12,7 +12,7 @@
     "stocks": {"target_pct": 15, "kind": "stock", "max_position_pct": 5, "max_positions": 6,
                "max_per_sector": 2, "max_stop_pct": 20},
     "small": {"target_pct": 5, "kind": "stock", "max_position_pct": 2.5, "max_positions": 2,
-              "max_per_sector": 2, "max_stop_pct": 35, "min_avg_volume": 1000000,
+              "max_per_sector": 2, "max_stop_pct": 50, "min_avg_volume": 1000000,
               "min_revenue_growth_pct": 25, "min_runway_months": 12}
   },
   "signal": {"oversold": 20, "overbought": 80, "lookback_weeks": 4, "max_above_sma200w_pct": 100},

@@ -74,7 +74,8 @@ sector that already has 2 positions, or a stop more than 20 % away.
 
 **Small caps** need every number, and a missing one counts as a no: over 1
 million shares a day, revenue growing more than 25 %, cash for 12 months at
-the current burn, a stop no more than 35 % away.
+the current burn, a stop no more than 50 % away (a full stop on a 2.5 %
+position is 1.25 % of the portfolio).
 
 **Selling.** Stocks: the stop (2 weekly ATR under the purchase price), or K
 falling through 80 with the price under the 200-day average. ETFs and bonds:
