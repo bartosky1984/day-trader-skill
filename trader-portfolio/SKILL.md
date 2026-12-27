@@ -143,10 +143,13 @@ never a guess.
 
 ## Example: December 2026
 
-500 EUR, real TradingView data of the week of December 21 to 24. No ETF had a
-signal, so half waits: buy 0.8804 VWCE (149.98 EUR) and 10.2188 EUNA (50.00
-EUR). Seven large companies were close to one, Microsoft with K at 13.0 among
-them, and the plan bought none because that day's data had no ATR for the stop.
+500 EUR on Sunday the 27th, real Yahoo prices and SEC accounts. No ETF had a
+signal, so half waits: 0.8804 VWCE (149.98 EUR) and 10.2188 EUNA (50.00 EUR).
+Siemens had crossed 20 two weeks before and was 0.2 % above its 200-day
+average: 0.2845 SIE (74.98 EUR), stop 229.12, with a warning to read its
+accounts first because the SEC does not have them. The five small caps passed
+on growth and cash, but all of them were under their 200-day average, so
+their 25 EUR wait.
 
 ## Finding new names
 
